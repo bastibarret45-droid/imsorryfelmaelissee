@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I'm Sorry Felma Elissee 🙁</title>
+  <style>
+    body {
+      font-family: "Arial", sans-serif;
+      background: linear-gradient(135deg, #f9d6eb, #d6e6f9);
+      text-align: center;
+      padding: 40px;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    h1, p {
+      color: #333;
+    }
+    button {
+      font-size: 18px;
+      padding: 12px 20px;
+      margin: 12px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background-color: #ffb6c1;
+      box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #ff8fab;
+    }
+    #noBtn {
+      position: absolute;
+    }
+    #letter {
+      display: none;
+      margin-top: 20px;
+      font-size: 18px;
+      text-align: left;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    #musicToggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #ffda79;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+      animation: pulse 2s infinite;
+      display: none;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    #content {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <button id="startBtn">✨ Start ✨</button>
+
+  <div id="content">
+    <h1>Elisse, I'm sorry we were not able to finish Hamiltonn :((</h1>
+    <p>I want to make it up w u, I'm really sorry bru :(</p>
+    <p>Will you forgive me?</p>
+    
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+    <button id="letterBtn">Read my letter</button>
+    
+    <div id="letter">
+      <h2>💌 My Letter to You 💌</h2>
+      <p id="letterText"></p>
+    </div>
+  </div>
+
+  <!-- Laufey - Promise (Instrumental) -->
+  <audio id="bgMusic" loop>
+    <source src="YOUR_MP3_LINK_HERE" type="audio/mpeg">
+  </audio>
+
+  <div id="musicToggle">🎵</div>
+  
+  <script>
+    const startBtn = document.getElementById("startBtn");
+    const content = document.getElementById("content");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const letterBtn = document.getElementById("letterBtn");
+    const letter = document.getElementById("letter");
+    const letterText = document.getElementById("letterText");
+    const music = document.getElementById("bgMusic");
+    const musicToggle = document.getElementById("musicToggle");
+
+    let isPlaying = false;
+    let typewriterDone = false;
+
+    startBtn.addEventListener("click", () => {
+      content.style.display = "block";
+      startBtn.style.display = "none";
+      musicToggle.style.display = "flex";
+      music.play().catch(e => console.log("Music blocked until toggle clicked."));
+      isPlaying = true;
+      musicToggle.textContent = "🎶";
+    });
+
+    musicToggle.addEventListener("click", () => {
+      if (isPlaying) {
+        music.pause();
+        musicToggle.textContent = "🔇";
+      } else {
+        music.play().catch(e => console.log("Music play blocked"));
+        musicToggle.textContent = "🎶";
+      }
+      isPlaying = !isPlaying;
+    });
+    
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.floor(Math.random() * (window.innerWidth - 100));
+      const y = Math.floor(Math.random() * (window.innerHeight - 100));
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+    
+    yesBtn.addEventListener("click", () => {
+      alert("Yes, bati na tayo!! Hehe, kidding aside, I am really sorry elisseee :(()");
+    });
+    
+    letterBtn.addEventListener("click", () => {
+      letter.style.display = "block";
+      if (!typewriterDone) {
+        typeWriter("Elisse, I am really sorry for disappointing u, we were supposed to finish Hamilton pero I fell asleep. I am really sorry, I will do my best na makabawi, accept this as an act of my apology and contrition sa nagawa kong mali. Sana maging bati na tayoo.", 0);
+        typewriterDone = true;
+      }
+    });
+
+    function typeWriter(text, i) {
+      if (i < text.length) {
+        letterText.textContent += text.charAt(i);
+        setTimeout(() => typeWriter(text, i + 1), 50);
+      }
+    }
+  </script>
+</body>
+</html>
